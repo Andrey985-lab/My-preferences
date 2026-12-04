@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Андрій | Учень 11 класу • Геймер • Волейболіст</title>
+    <!-- Підключення Tailwind CSS для сучасної адаптивної верстки -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення Google Fonts (Montserrat та Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Підключення FontAwesome для іконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#090d16',
+                        cardBg: '#111827',
+                        neonCyan: '#06b6d4',
+                        neonPurple: '#8b5cf6',
+                        neonBlue: '#3b82f6'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Вбудовані стилі (відповідають вмісту файлу style.css) -->
+    <style>
+        /* Базові налаштування сторінки та кастомний скролбар */
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #06b6d4, #8b5cf6);
+            border-radius: 9999px;
+        }
+
+        /* Неонові ефекти та градієнтний текст */
+        .neon-text-gradient {
+            background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-glow-btn {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.45), 0 0 40px rgba(139, 92, 246, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 28px rgba(6, 182, 212, 0.75), 0 0 55px rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Скляні картки (Glassmorphism) з неоновою рамкою при наведенні */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.25), 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Фонова сітка в стилі кіберпанк/геймінг */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Анімація появи блоків при прокручуванні */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- Декоративні неонові плями на фоні -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Навігаційна панель -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#090d16]/80 border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Логотип -->
+            <a href="#hero" class="font-heading font-extrabold text-xl tracking-wider flex items-center gap-2 group">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center text-white text-sm shadow-lg group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+                <span>ANDRII<span class="text-cyan-400">.11</span></span>
+            </a>
+
+            <!-- Навігація для десктопу -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-cyan-400 transition-colors">Головна</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors">Про мене та хобі</a>
+                <a href="#resources" class="hover:text-cyan-400 transition-colors">Топ сайти для навчання</a>
+            </nav>
+
+            <!-- Кнопка швидкого переходу / статус -->
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    Випускний 2026
+                </span>
+                <button id="mobile-menu-btn" aria-label="Відкрити меню" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобільне меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0f172a]/95 backdrop-blur-lg border-b border-white/10 px-4 pt-2 pb-4 space-y-2">
+            <a href="#hero" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors">Головна</a>
+            <a href="#about" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors">Про мене та хобі</a>
+            <a href="#resources" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors">Топ сайти для навчання</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 1. Головний екран (Hero section) -->
+        <section id="hero" class="relative py-20 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col items-center text-center">
+            <!-- Бейдж -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-cyan-300 mb-8 animate-float">
+                <i class="fa-solid fa-graduation-cap text-purple-400"></i>
+                <span>Фінішна пряма школи • 11 клас</span>
+            </div>
+
+            <!-- Головний заголовок -->
+            <h1 class="font-heading font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight mb-6 leading-tight">
+                Привіт, я <span class="neon-text-gradient">Андрій</span>
+            </h1>
+
+            <!-- Підзаголовок -->
+            <p class="font-heading font-bold text-lg sm:text-2xl text-slate-200 mb-6 flex flex-wrap items-center justify-center gap-2 sm:gap-4">
+                <span class="text-cyan-400">Учень 11 класу</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-purple-400">Геймер</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-blue-400">Волейболіст</span>
+            </p>
+
+            <!-- Мотиваційна / дружня фраза -->
+            <p class="max-w-2xl text-slate-400 text-base sm:text-lg leading-relaxed mb-10">
+                Готуюся до випускного та НМТ на максималках, прокачую скіли в командних іграх, тримаю подачу на волейбольному майданчику й постійно відкриваю круті інструменти для розвитку.
+            </p>
+
+            <!-- Кнопка дії -->
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <a href="#about" class="neon-glow-btn px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 text-white font-semibold text-base sm:text-lg flex items-center gap-3">
+                    <span>Дізнатися більше</span>
+                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                </a>
+                <a href="#resources" class="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium text-base sm:text-lg transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-rocket text-cyan-400"></i>
+                    <span>Корисні сайти</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Про мене та хобі (About & Hobbies) -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Мій вайб та інтереси</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-2">
+                    Про мене та <span class="neon-text-gradient">хобі</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Картка 1: Навчання -->
+                <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl mb-6 shadow-[0_0_20px_rgba(6,182,212,0.2)]">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Навчання</h3>
+                        <p class="text-slate-400 leading-relaxed">
+                            11 клас — фінішна пряма школи, інтенсивна підготовка до НМТ, відкриття нових горизонтів та вибір майбутньої професії у світі технологій.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-medium text-cyan-400">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Фокус на результат та знання</span>
+                    </div>
+                </article>
+
+                <!-- Картка 2: Комп'ютерні ігри -->
+                <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 150ms;">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl mb-6 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Комп'ютерні ігри</h3>
+                        <p class="text-slate-400 leading-relaxed">
+                            Любов до динамічних відеоігор, злагоджена командна гра, стратегічне мислення, миттєва реакція та справжній кіберспортивний азарт.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-medium text-purple-400">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>GG WP • Командна тактика</span>
+                    </div>
+                </article>
+
+                <!-- Картка 3: Волейбол -->
+                <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 300ms;">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl mb-6 shadow-[0_0_20px_rgba(59,130,246,0.2)]">
+                            <i class="fa-solid fa-volleyball"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Волейбол</h3>
+                        <p class="text-slate-400 leading-relaxed">
+                            Активний спорт, незламний командний дух, потужні подачі, впевнена гра біля сітки та шалений драйв на кожному тренуванні й матчі.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-medium text-blue-400">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>Енергія, стрибок і точність</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. Корисні сайти для навчання (Мої улюблені ресурси) -->
+        <section id="resources" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <span class="text-purple-400 font-semibold text-sm uppercase tracking-widest">Мої улюблені ресурси</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-2">
+                    Корисні сайти для <span class="neon-text-gradient">навчання</span>
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto mt-4">
+                    Три перевірені платформи, які допомагають розбиратися зі складними темами без нудьги та готуватися до іспитів.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Ресурс 1: Khan Academy -->
+                <a href="https://www.khanacademy.org" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 group flex flex-col justify-between reveal block">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-atom"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                Наука та IT
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors mb-2 flex items-center gap-2">
+                            <span>Khan Academy</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i>
+                        </h3>
+                        <p class="text-xs text-slate-500 font-mono mb-4">khanacademy.org</p>
+                        <p class="text-slate-400 leading-relaxed">
+                            Крута платформа з безкоштовними інтерактивними уроками з математики, фізики та програмування, де складні теми пояснюють просто.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-sm font-medium text-cyan-400">
+                        <span>Перейти на сайт</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Ресурс 2: Duolingo -->
+                <a href="https://www.duolingo.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 group flex flex-col justify-between reveal block" style="transition-delay: 150ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-lime-500/15 border border-lime-500/30 flex items-center justify-center text-lime-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-lime-500/10 text-lime-300 border border-lime-500/20">
+                                Іноземні мови
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors mb-2 flex items-center gap-2">
+                            <span>Duolingo</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i>
+                        </h3>
+                        <p class="text-xs text-slate-500 font-mono mb-4">duolingo.com</p>
+                        <p class="text-slate-400 leading-relaxed">
+                            Гейміфіковане вивчення іноземних мов, де навчання перетворюється на гру з рівнями, щоденними серіями та досягненнями.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-sm font-medium text-cyan-400">
+                        <span>Перейти на сайт</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Ресурс 3: Wolfram|Alpha -->
+                <a href="https://www.wolframalpha.com" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-8 group flex flex-col justify-between reveal block" style="transition-delay: 300ms;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/10 text-orange-300 border border-orange-500/20">
+                                Обчислення
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors mb-2 flex items-center gap-2">
+                            <span>Wolfram|Alpha</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm opacity-60 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i>
+                        </h3>
+                        <p class="text-xs text-slate-500 font-mono mb-4">wolframalpha.com</p>
+                        <p class="text-slate-400 leading-relaxed">
+                            Потужний обчислювальний двигун, який допомагає розбиратися зі складними рівняннями, будувати графіки та знаходити наукові факти.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-sm font-medium text-cyan-400">
+                        <span>Перейти на сайт</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. Футер (Footer) -->
+    <footer class="border-t border-white/10 bg-[#060911]/90 py-10 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-heading font-bold text-slate-200 text-base">
+                    © 2026 Андрій. Учень 11 класу
+                </p>
+                <p class="text-slate-400 text-sm mt-1">
+                    Бажаю високих балів на НМТ, крутих перемог у грі та потужних ейсів на майданчику! 🚀
+                </p>
+            </div>
+            <a href="#hero" aria-label="Повернутися нагору" class="w-11 h-11 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/50 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition-all">
+                <i class="fa-solid fa-chevron-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Легкий JavaScript для анімації прокручування та мобільного меню -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Керування мобільним меню
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Закриття меню після кліку на пункт навігації
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Плавна поява карток при прокручуванні (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
